@@ -1,0 +1,290 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Barlow", "Segoe UI", sans-serif;
+  --font-mono: "Share Tech Mono", ui-monospace, monospace;
+  --font-condensed: "Barlow Condensed", "Barlow", sans-serif;
+  --font-serif: "Literata", Georgia, serif;
+  --color-bench: #1a1d14;
+  --color-bench-deep: #10130d;
+  --color-metal: #313628;
+  --color-metal-deep: #23281d;
+  --color-plate: #1c2118;
+  --color-line: #5a624c;
+  --color-amber: #ffb000;
+  --color-amber-soft: #ffd27a;
+  --color-danger: #ff4d3a;
+  --color-ok: #b6e07a;
+  --color-paper: #e7e0d1;
+  --color-paper-deep: #d8cfbc;
+  --color-ink: #241f18;
+  --color-ink-soft: #514b3e;
+  --color-stamp: #8f322c;
+  --color-olive: #3d4a31;
+}
+
+html,
+body,
+#root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--color-bench-deep);
+  color: #efeae0;
+  font-family: var(--font-sans);
+  text-rendering: optimizeLegibility;
+}
+
+button,
+input,
+summary {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-amber);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: #ffb000;
+  color: #1a1408;
+}
+
+.device {
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.06), transparent 22%),
+    radial-gradient(120% 80% at 10% 0%, rgba(255, 176, 0, 0.05), transparent 40%),
+    #2b3124;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.18),
+    inset 0 -18px 30px rgba(0, 0, 0, 0.18),
+    0 28px 70px rgba(0, 0, 0, 0.48);
+}
+
+.timer-glow {
+  text-shadow: 0 0 18px rgba(255, 176, 0, 0.45);
+}
+
+.timer-danger {
+  color: var(--color-danger);
+  text-shadow: 0 0 18px rgba(255, 77, 58, 0.45);
+}
+
+.screw {
+  position: relative;
+  width: 14px;
+  height: 14px;
+  border-radius: 999px;
+  background: conic-gradient(from 30deg, #8b937c, #2a2e24 35%, #c5cbb8 52%, #2a2e24 70%, #8b937c);
+  box-shadow:
+    inset 0 0 0 2px #171b13,
+    0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+.screw::after {
+  content: "";
+  position: absolute;
+  top: 6px;
+  left: 2px;
+  width: 10px;
+  height: 2px;
+  background: #161910;
+  transform: rotate(28deg);
+}
+
+.paper-sheet {
+  background-color: var(--color-paper);
+  background-image: linear-gradient(90deg, transparent 0 22px, rgba(143, 50, 44, 0.35) 22px 23px, transparent 23px);
+  background-repeat: no-repeat;
+}
+
+.manual-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.manual-table th,
+.manual-table td {
+  border: 1px solid #c3b8a3;
+  padding: 0.45rem 0.6rem;
+  text-align: left;
+  vertical-align: top;
+}
+
+.manual-table th {
+  background: var(--color-olive);
+  color: #f4efe4;
+  font-family: var(--font-condensed);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.manual-table tr:nth-child(even) td {
+  background: rgba(255, 255, 255, 0.28);
+}
+
+@keyframes timer-pulse {
+  0%,
+  100% { opacity: 1; }
+  50% { opacity: 0.45; }
+}
+
+.timer-beep {
+  animation: timer-pulse 1s steps(2, end) infinite;
+}
+
+.timer-beep-fast {
+  animation-duration: 0.45s;
+}
+
+@keyframes device-shake {
+  0%,
+  100% { transform: translateX(0); }
+  20% { transform: translateX(-7px); }
+  40% { transform: translateX(6px); }
+  60% { transform: translateX(-3px); }
+  80% { transform: translateX(2px); }
+}
+
+@keyframes device-blast {
+  0% { transform: translate(0, 0) scale(1); filter: brightness(1); }
+  8% { transform: translate(-14px, 6px) scale(1.03); filter: brightness(2.4); }
+  16% { transform: translate(16px, -8px) scale(0.98); }
+  28% { transform: translate(-10px, 4px) scale(1.01); filter: brightness(1.4); }
+  46% { transform: translate(8px, -3px); }
+  70% { transform: translate(-4px, 2px); filter: brightness(1); }
+  100% { transform: none; }
+}
+
+.device-blast {
+  animation: device-blast 0.9s linear;
+}
+
+.blast-flash,
+.blast-core,
+.blast-ring {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.blast-flash {
+  background: #fff6e8;
+  animation: blast-flash 0.9s ease-out forwards;
+}
+
+.blast-core {
+  inset: auto;
+  top: 42%;
+  left: 50%;
+  width: 180px;
+  height: 180px;
+  margin: -90px 0 0 -90px;
+  border-radius: 999px;
+  background:
+    radial-gradient(circle, #fff 0 12%, #ffd27a 28%, #ff6a1a 52%, rgba(120, 20, 8, 0.2) 72%, transparent 74%);
+  animation: blast-core 0.85s ease-out forwards;
+}
+
+.blast-ring {
+  inset: auto;
+  top: 42%;
+  left: 50%;
+  width: 140px;
+  height: 140px;
+  margin: -70px 0 0 -70px;
+  border: 3px solid rgba(255, 210, 120, 0.85);
+  border-radius: 999px;
+  animation: blast-ring 0.8s ease-out forwards;
+}
+
+.blast-ring-late {
+  animation-delay: 0.12s;
+  border-color: rgba(255, 80, 40, 0.7);
+}
+
+.blast-spark {
+  position: absolute;
+  top: 42%;
+  left: 50%;
+  width: 8px;
+  height: 8px;
+  margin: -4px;
+  border-radius: 999px;
+  background: #ffd27a;
+  animation: blast-spark 0.7s ease-out forwards;
+}
+
+@keyframes blast-flash {
+  0% { opacity: 0; }
+  12% { opacity: 1; }
+  40% { opacity: 0.55; background: #ffb15a; }
+  100% { opacity: 0; }
+}
+
+@keyframes blast-core {
+  0% { transform: scale(0.15); opacity: 1; }
+  35% { opacity: 1; }
+  100% { transform: scale(7); opacity: 0; }
+}
+
+@keyframes blast-ring {
+  0% { transform: scale(0.2); opacity: 0.9; }
+  100% { transform: scale(8); opacity: 0; }
+}
+
+@keyframes blast-spark {
+  0% { transform: translate(0, 0) scale(1); opacity: 1; }
+  100% { transform: translate(var(--sx), var(--sy)) scale(0.2); opacity: 0; }
+}
+
+.result-after-blast {
+  animation: result-after-blast 0.45s ease-out 0.72s both;
+}
+
+@keyframes result-after-blast {
+  0% { opacity: 0; transform: translateY(10px) scale(0.98); pointer-events: none; }
+  99% { pointer-events: none; }
+  100% { opacity: 1; transform: none; pointer-events: auto; }
+}
+
+.device-shake {
+  animation: device-shake 0.42s linear;
+}
+
+@keyframes led-blink {
+  0%,
+  100% { opacity: 1; }
+  50% { opacity: 0.35; }
+}
+
+.led-live {
+  animation: led-blink 2.4s steps(2, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .device-shake,
+  .device-blast,
+  .led-live,
+  .timer-beep,
+  .blast-flash,
+  .blast-core,
+  .blast-ring,
+  .blast-spark,
+  .result-after-blast {
+    animation: none;
+  }
+}
